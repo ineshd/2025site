@@ -144,8 +144,11 @@ h3,
    The slide is applied to ::view-transition-group(hero), not ::view-transition-new:
    WebKit/Safari does not reliably run custom transform animations on the
    old/new *image* pseudos, but it does honor them on the *group* (same place we
-   set the navbar z-index). The hero sits at the top-left of the viewport, so the
-   group's placement transform is identity and our translateY override is safe. */
+   set the navbar z-index). The slide uses the separate `translate` property, not
+   `transform`: the browser keeps the group lined up with the live hero through
+   `transform` every frame, so overriding it left the hero sliding into the
+   wrong spot if the page was scrolled mid-transition. `translate` composes with
+   that placement instead. */
 :root.vt-to-home::view-transition-group(hero) {
     animation: hero-slide-in 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
@@ -159,11 +162,11 @@ h3,
 
 @keyframes hero-slide-in {
     from {
-        transform: translateY(-100%);
+        translate: 0 -100%;
     }
 
     to {
-        transform: translateY(0);
+        translate: 0 0;
     }
 }
 
