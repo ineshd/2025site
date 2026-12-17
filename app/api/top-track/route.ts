@@ -5,7 +5,7 @@ import {englishDataset, englishRecommendedTransformers, RegExpMatcher} from "obs
 // from ListenBrainz. The username (and optional token) stay server-side in env
 // vars, and nothing that identifies the account (username, profile URL) is
 // passed through to the client.
-const CACHE_S = 1800;
+const CACHE_S = 2 * 60 * 60;
 const WINDOW_S = 7 * 24 * 60 * 60;
 // Listens per request (the API's maximum) and how many pages to walk back.
 const PAGE_SIZE = 1000;
