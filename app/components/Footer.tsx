@@ -148,6 +148,12 @@ const Footer = () => {
                         <span className="max-w-full truncate" title={`${topTrack.title} by ${topTrack.artist}`}>
                             {topTrack.title} by {topTrack.artist}
                         </span>
+                        <span className="mt-0.5 text-[0.65rem] opacity-70">
+                            played on apple music, thank you{" "}
+                            <a href="https://metabrainz.org" target="_blank" rel="noopener noreferrer"
+                                className="underline underline-offset-2">metabrainz</a>
+                            {" "}for the api 🙏
+                        </span>
                     </p>}
                     <nav className="flex flex-wrap gap-x-4 gap-y-1 text-foreground/50 lg:text-background/70">
                         {LINKS.map((link) => (
