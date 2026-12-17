@@ -100,7 +100,7 @@ const YEAR = new Date().getFullYear();
 
 type TopTrack = { title: string; artist: string };
 
-// Top Last.fm track of the week, via our own API route so the account stays
+// Top ListenBrainz track of the week, via our own API route so the account stays
 // private. null until loaded or when unavailable, in which case the line hides.
 const useTopTrack = () => {
     const [track, setTrack] = useState<TopTrack | null>(null);
